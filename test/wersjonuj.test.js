@@ -66,7 +66,7 @@ test("rewriteHtml dopisuje wersję do stylów i skryptu, a nie do ikony, manifes
 });
 
 test("kodem są HTML, skrypty, style, Three.js i manifest, a nie filmy ani obrazki", () => {
-  for (const file of ["index.html", "app/index.html", "app/js/ar/gra-ar.js", "app/css/ar.css", "app/vendor/three.module.min.js", "app/manifest.json"]) {
+  for (const file of ["index.html", "app/index.html", "app/diagnoza.html", "diagnoza.php", "app/js/ar/gra-ar.js", "app/css/ar.css", "app/vendor/three.module.min.js", "app/manifest.json"]) {
     assert.ok(isCode(file), file);
   }
   for (const file of ["app/media/lis-mini.jpg", "app/media/czcionki/inter-latin.woff2", "assets/filmy/lis.mp4", "README.md", "test/qr.test.js"]) {
@@ -111,6 +111,8 @@ test("kopia gry do wgrania: każdy import i odnośnik do kodu ma tę samą wersj
     assert.ok(html.includes(`src="js/main.js?v=${version}"`));
     assert.equal(html.match(/rel="stylesheet" href="css\/[a-z]+\.css\?v=/g)?.length, 7);
     assert.equal(readFileSync(join(out, "app/vendor/three.module.min.js"), "utf8"), readFileSync(join(ROOT, "app/vendor/three.module.min.js"), "utf8"));
+    assert.ok(readFileSync(join(out, "app/diagnoza.html"), "utf8").includes(`src="js/diagnoza.js?v=${version}"`), "strona diagnostyczna też ma wersję");
+    assert.ok(files.includes("diagnoza.php"), "odbiór raportów idzie razem z kodem");
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

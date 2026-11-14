@@ -39,6 +39,12 @@ Nową wersję wgrywa się przez FTPS (FTP z TLS, port 21) do `httpdocs/puzzle/`.
 
 Cloudflare i przeglądarki trzymają skrypty i style do 4 godzin, a moduły trybu „W przestrzeni” wczytywane po starcie strony nie odświeżają się nawet po wyczyszczeniu pamięci. Dlatego kod wgrywa się w wersji przygotowanej przez `node narzedzia/wersjonuj.mjs <katalog>`: kopia `index.html`, `app/js`, `app/css`, `app/vendor` i manifestu, w której każdy import i każdy odnośnik do stylu lub skryptu ma dopisane `?v=<skrót treści kodu>`. Każda zmiana kodu daje nowe adresy, więc telefon od razu pobiera nowy kod. HTML gry Cloudflare podaje zawsze świeży. Kod wgrywa się zawsze w całości, z jedną wersją, a HTML na końcu. Pliki w repozytorium zostają bez wersji. Filmy, obrazki i czcionki nie mają wersji: po ich podmianie trzeba wyczyścić pamięć w Cloudflare (Caching → Purge Everything).
 
+## Diagnoza telefonu na odległość
+
+Gdy gra nie działa na czyimś telefonie, a nie ma do niego dostępu, właściciel telefonu otwiera https://pomoceedukacyjne.pl/puzzle/app/diagnoza.html i dotyka „Sprawdź”. Strona (`app/diagnoza.html`, `app/js/diagnoza.js`) sprawdza przeglądarkę i jej wersję, grafikę WebGL, to, co przeglądarka mówi o trybie „W przestrzeni” i o uprawnieniu do kamery, otwiera na 5 sekund sesję AR taką jak w grze (z zielonym kwadratem i, jeśli przeglądarka pozwoli, pomiarem jasności obrazu z kamery) i włącza na chwilę zwykłą kamerę jak w trybie „Z kamerą”. Na końcu pyta, czy w czasie testu AR widać było pokój i zielony kwadrat.
+
+Raport ma tylko dane techniczne, bez zdjęć z kamery i bez adresu IP. `diagnoza.php` dopisuje go do pliku `diagnoza/raporty.jsonl` w katalogu domowym konta FTP, poza katalogiem strony, więc z przeglądarki nie da się go odczytać. Gdy wysłanie się nie uda, strona pozwala skopiować raport i wysłać go wiadomością.
+
 ## Serwer: GitHub Pages
 
 Gra jest hostowana przez GitHub Pages z gałęzi `main`, katalog główny. Każdy commit na `main` publikuje się sam w ciągu około minuty. Pages daje HTTPS z prawdziwym certyfikatem i obsługuje nagłówek Range, czego wymagają WebXR i odtwarzanie filmów. `index.html` w katalogu głównym przekierowuje do `app/`, a `.nojekyll` wyłącza przetwarzanie plików przez Jekyll.

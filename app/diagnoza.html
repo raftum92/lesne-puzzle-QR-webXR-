@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Sprawdzenie telefonu · Leśne puzzle</title>
+    <link rel="icon" href="media/ikona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/diagnoza.css">
+    <script type="module" src="js/diagnoza.js"></script>
+  </head>
+  <body>
+    <!-- Strona do zdalnej diagnozy telefonu, na którym gra nie działa. Opis w README, w części o serwerze. -->
+    <main class="diag">
+      <h1>Sprawdzenie telefonu</h1>
+      <p class="diag__lead">
+        Ta strona sprawdza, czy Leśne puzzle mogą działać na tym telefonie: przeglądarkę, grafikę, kamerę i tryb
+        „W przestrzeni”. Wysyła tylko dane techniczne, bez zdjęć z kamery i bez danych osobowych.
+      </p>
+      <button class="diag__button" id="start" type="button" disabled>Chwileczkę…</button>
+      <p class="diag__step" id="step" role="status" aria-live="polite"></p>
+      <video class="diag__preview" id="preview" muted playsinline hidden></video>
+
+      <section class="diag__ask" id="ask" hidden>
+        <h2>Co było widać w czasie testu trybu „W przestrzeni”?</h2>
+        <p>Obraz z kamery (pokój):</p>
+        <div class="diag__answers" data-question="obrazKamery">
+          <button class="diag__button" type="button" data-answer="pokoj">Widziałem pokój</button>
+          <button class="diag__button" type="button" data-answer="czarno">Było czarno</button>
+        </div>
+        <p>Zielony kwadrat na środku:</p>
+        <div class="diag__answers" data-question="zielonyKwadrat">
+          <button class="diag__button" type="button" data-answer="byl">Był</button>
+          <button class="diag__button" type="button" data-answer="nie">Nie było</button>
+        </div>
+      </section>
+
+      <section class="diag__result" id="result" hidden>
+        <h2>Wynik</h2>
+        <ul class="diag__summary" id="summary"></ul>
+        <p class="diag__sent" id="sent"></p>
+        <button class="diag__button" id="copy" type="button">Skopiuj raport</button>
+      </section>
+    </main>
+
+    <!-- Warstwa nad obrazem z kamery w czasie testu trybu W przestrzeni. -->
+    <div class="diag__overlay" id="overlay" hidden>
+      <p>Test trybu „W przestrzeni”. Zapamiętaj, czy widzisz pokój i zielony kwadrat. Za kilka sekund wrócisz na stronę.</p>
+    </div>
+  </body>
+</html>

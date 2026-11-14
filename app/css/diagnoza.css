@@ -1,0 +1,100 @@
+/* Strona diagnostyczna (diagnoza.html): prosta, czytelna, bez czcionek i obrazków z gry. */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #0b110d;
+  color: #f4efe4;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.diag {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.diag h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.diag h2 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+}
+
+.diag__lead {
+  color: #c9c2b4;
+}
+
+.diag__button {
+  min-height: 48px;
+  margin: 4px 8px 4px 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #e0a33c;
+  color: #17120a;
+  font: inherit;
+  font-weight: 600;
+}
+
+.diag__button:disabled {
+  opacity: 0.5;
+}
+
+.diag__answers .diag__button[aria-pressed="true"] {
+  outline: 3px solid #f4efe4;
+}
+
+.diag__step {
+  min-height: 1.5em;
+  color: #e0a33c;
+}
+
+.diag__preview {
+  width: 100%;
+  max-height: 240px;
+  border-radius: 12px;
+  background: #000;
+}
+
+.diag__summary {
+  padding-left: 20px;
+}
+
+.diag__summary li {
+  margin: 6px 0;
+}
+
+.diag__sent {
+  font-weight: 600;
+}
+
+/* W sesji WebXR ta warstwa leży na obrazie z kamery, więc tło musi być przezroczyste. */
+.diag__overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 32px 16px;
+  background: transparent;
+}
+
+.diag__overlay[hidden] {
+  display: none;
+}
+
+.diag__overlay p {
+  max-width: 420px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(10, 16, 12, 0.72);
+  color: #f4efe4;
+  text-align: center;
+}
